@@ -1,0 +1,126 @@
+#include <iostream>
+#include <cstdlib>//для rand и srand
+#include <ctime>//для time
+#include "sorts.h"
+using namespace std;
+
+// черта, чтобы отделять части на экране
+void cherta() {
+    cout << "-------------------------------------------------------------------" << endl;
+}
+
+// печатает все числа массива
+void vivod(int* mass, int n) {
+    for (int i = 0; i < n; i++)
+        cout << mass[i] << " ";
+    cout << endl;
+}
+
+// делает массив, сортирует и показывает, что было и что стало
+void zapusk(int sortirovka, int poryadok) {
+    int n;
+    cout << "Введите количество элементов массива: ";
+    cin >> n;
+
+    if (n > 0) {
+        int* mass = new int[n];//место под n чисел
+        for (int i = 0; i < n; i++)
+            mass[i] = rand() % 100;//случайные числа 0..99
+
+        cout << "Введенный массив:" << endl;
+        vivod(mass, n);
+        cherta();
+
+        switch (sortirovka)//какой способ выбрали (порядок 1 - убывание, 2 - возрастание)
+        {
+        case 1:
+            if (poryadok == 1) pr_obmen_desc(mass, n);
+            else pr_obmen_asc(mass, n);
+            break;
+        case 2:
+            if (poryadok == 1) sort_piramid_desc(mass, n);
+            else sort_piramid_asc(mass, n);
+            break;
+        case 3:
+            if (poryadok == 1) bin_vst_desc(mass, n);
+            else bin_vst_asc(mass, n);
+            break;
+        case 4:
+            if (poryadok == 1) sort_porazr_desc(mass, n);
+            else sort_porazr_asc(mass, n);
+            break;
+        case 5:
+            if (poryadok == 1) sort_quick_desc(mass, n);
+            else sort_quick_asc(mass, n);
+            break;
+        case 6:
+            if (poryadok == 1) pr_vibor_desc(mass, n);
+            else pr_vibor_asc(mass, n);
+            break;
+        }
+
+        cout << "Отсортированный массив:" << endl;
+        vivod(mass, n);
+        delete[] mass;//память больше не нужна
+    }
+    else {
+        cout << "Количество должно быть больше нуля." << endl;
+    }
+}
+
+// второе меню: выбор способа сортировки
+void menu_sortirovok(int poryadok) {
+    int action;
+    bool flag = true;
+    while (flag) {
+        cout << "\nВыберите сортировку:" << endl;
+        cout << "1. Простой обмен" << endl;
+        cout << "2. Пирамидальная" << endl;
+        cout << "3. Бинарные вставки" << endl;
+        cout << "4. Поразрядная" << endl;
+        cout << "5. Быстрая" << endl;
+        cout << "6. Простой выбор" << endl;
+        cout << "7. Выход" << endl;
+
+        cout << "Ответ: ";
+        cin >> action;
+        switch (action)
+        {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6: zapusk(action, poryadok); break;
+        case 7: flag = false; break;
+        default: cout << "Выбранной сортировки нет." << endl; break;
+        }
+    }
+}
+
+// первое меню: выбор порядка
+int main()
+{
+    setlocale(LC_ALL, "rus");//чтобы был виден русский текст
+    srand(time(0));//иначе числа при каждом запуске одинаковые
+    int action;
+    bool flag = true;
+    while (flag) {
+        cout << "\nВыберите действие:" << endl;
+        cout << "1. Сортировка массива по убыванию." << endl;
+        cout << "2. Сортировка массива по возрастанию." << endl;
+        cout << "3. Выход." << endl;
+
+        cout << "Ответ: ";
+        cin >> action;
+        switch (action)
+        {
+        case 1:
+        case 2: menu_sortirovok(action); break;
+        case 3: flag = false; break;
+        default: cout << "Выбранного действия нет." << endl; break;
+        }
+    }
+
+    return 0;
+}
