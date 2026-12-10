@@ -1,0 +1,61 @@
+#include <iostream>
+#include "sorts.h"
+using namespace std;
+
+// поразрядная: от меньшего к большему
+void sort_porazr_asc(int* mass, int n) {
+    int maxim = 0;//самое большое число, чтобы знать, сколько в нём цифр
+    for (int i = 0; i < n; i++)
+        if (mass[i] > maxim)
+            maxim = mass[i];
+
+    int* temp = new int[n];//запасной массив
+    for (int razr = 1; maxim / razr > 0; razr = razr * 10) {//единицы, десятки, сотни...
+        int kol[10] = { 0 };//сколько чисел в каждой из 10 групп
+
+        for (int i = 0; i < n; i++) {
+            int d = mass[i] / razr % 10;//берём нужную цифру числа
+            kol[d]++;
+        }
+        for (int d = 1; d < 10; d++)//теперь kol показывает, где кончается каждая группа
+            kol[d] = kol[d] + kol[d - 1];
+
+        for (int i = n - 1; i >= 0; i--) {//идём с конца, чтобы не сбить прошлый порядок
+            int d = mass[i] / razr % 10;
+            kol[d]--;
+            temp[kol[d]] = mass[i];//кладём число в его группу
+        }
+        for (int i = 0; i < n; i++)//переносим всё обратно
+            mass[i] = temp[i];
+    }
+    delete[] temp;//освобождаем память
+}
+
+// поразрядная: от большего к меньшему
+void sort_porazr_desc(int* mass, int n) {
+    int maxim = 0;//самое большое число, чтобы знать, сколько в нём цифр
+    for (int i = 0; i < n; i++)
+        if (mass[i] > maxim)
+            maxim = mass[i];
+
+    int* temp = new int[n];//запасной массив
+    for (int razr = 1; maxim / razr > 0; razr = razr * 10) {//единицы, десятки, сотни...
+        int kol[10] = { 0 };//сколько чисел в каждой из 10 групп
+
+        for (int i = 0; i < n; i++) {
+            int d = 9 - mass[i] / razr % 10;//цифру переворачиваем: 9 попадёт в первую группу
+            kol[d]++;
+        }
+        for (int d = 1; d < 10; d++)//теперь kol показывает, где кончается каждая группа
+            kol[d] = kol[d] + kol[d - 1];
+
+        for (int i = n - 1; i >= 0; i--) {//идём с конца, чтобы не сбить прошлый порядок
+            int d = 9 - mass[i] / razr % 10;
+            kol[d]--;
+            temp[kol[d]] = mass[i];//кладём число в его группу
+        }
+        for (int i = 0; i < n; i++)//переносим всё обратно
+            mass[i] = temp[i];
+    }
+    delete[] temp;//освобождаем память
+}
