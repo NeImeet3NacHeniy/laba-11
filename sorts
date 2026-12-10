@@ -1,0 +1,27 @@
+#pragma once
+
+// asc - от меньшего к большему, desc - от большего к меньшему
+
+// пузырёк
+void pr_obmen_asc(int* mass, int n);
+void pr_obmen_desc(int* mass, int n);
+
+// пирамидальная
+void sort_piramid_asc(int* mass, int n);
+void sort_piramid_desc(int* mass, int n);
+
+// вставки с поиском места делением пополам
+void bin_vst_asc(int* mass, int n);
+void bin_vst_desc(int* mass, int n);
+
+// по разрядам (только для чисел от нуля и больше)
+void sort_porazr_asc(int* mass, int n);
+void sort_porazr_desc(int* mass, int n);
+
+// быстрая
+void sort_quick_asc(int* mass, int n);
+void sort_quick_desc(int* mass, int n);
+
+// выбором
+void pr_vibor_asc(int* mass, int n);
+void pr_vibor_desc(int* mass, int n);
