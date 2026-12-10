@@ -1,0 +1,83 @@
+#include <iostream>
+#include "sorts.h"
+using namespace std;
+
+// пирамидальная: от меньшего к большему
+void sort_piramid_asc(int* mass, int n) {
+    int start = n / 2 - 1;//последний элемент, у которого есть "дети"
+    int size = n;//сколько чисел сейчас в куче
+    while (size > 1) {
+        int root;//с какого места опускаем число вниз
+        if (start >= 0) {//сначала строим кучу
+            root = start;
+            start--;
+        }
+        else {//куча готова: самое большое число стоит первым
+            size--;
+            int t = mass[0];//убираем его в конец
+            mass[0] = mass[size];
+            mass[size] = t;
+            root = 0;
+        }
+
+        bool dalshe = true;//нужно ли опускать число ещё ниже
+        while (dalshe) {
+            int best = root;//кто больше: родитель или дети
+            int left = 2 * root + 1;//место левого ребёнка
+            int right = 2 * root + 2;//место правого ребёнка
+            if (left < size && mass[left] > mass[best])
+                best = left;
+            if (right < size && mass[right] > mass[best])
+                best = right;
+
+            if (best != root) {//ребёнок больше, чем родитель
+                int t = mass[root];//меняем их местами
+                mass[root] = mass[best];
+                mass[best] = t;
+                root = best;//и проверяем уже ниже
+            }
+            else
+                dalshe = false;//число встало куда надо
+        }
+    }
+}
+
+// пирамидальная: от большего к меньшему
+void sort_piramid_desc(int* mass, int n) {
+    int start = n / 2 - 1;//последний элемент, у которого есть "дети"
+    int size = n;//сколько чисел сейчас в куче
+    while (size > 1) {
+        int root;//с какого места опускаем число вниз
+        if (start >= 0) {//сначала строим кучу
+            root = start;
+            start--;
+        }
+        else {//куча готова: самое маленькое число стоит первым
+            size--;
+            int t = mass[0];//убираем его в конец
+            mass[0] = mass[size];
+            mass[size] = t;
+            root = 0;
+        }
+
+        bool dalshe = true;//нужно ли опускать число ещё ниже
+        while (dalshe) {
+            int best = root;//
+            int left = 2 * root + 1;//место левого ребёнка
+            int right = 2 * root + 2;//место правого ребёнка
+            if (left < size && mass[left] < mass[best])
+                best = left;
+            if (right < size && mass[right] < mass[best])
+                best = right;
+
+            if (best != root) {
+                int t = mass[root];//меняем их местами
+                mass[root] = mass[best];
+                mass[best] = t;
+                root = best;//и проверяем уже ниже
+            }
+            else
+                dalshe = false;//число встало куда надо
+        }
+    }
+}
