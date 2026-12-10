@@ -1,0 +1,25 @@
+#include <iostream>
+#include "sorts.h"
+using namespace std;
+
+// пузырёк: от меньшего к большему
+void pr_obmen_asc(int* mass, int n) {
+    for (int i = 0; i < n - 1; i++)//сколько раз проходим по массиву
+        for (int j = 0; j < n - 1 - i; j++)//идём по парам рядом стоящих чисел
+            if (mass[j] > mass[j + 1]) {//если левое больше правого
+                int t = mass[j];//то меняем их
+                mass[j] = mass[j + 1];
+                mass[j + 1] = t;
+            }
+}
+
+// пузырёк: от большего к меньшему
+void pr_obmen_desc(int* mass, int n) {
+    for (int i = 0; i < n - 1; i++)//очередной круг по массиву
+        for (int j = 0; j < n - 1 - i; j++)//хвост уже готов, его не трогаем
+            if (mass[j] < mass[j + 1]) {//если левое меньше правого
+                int t = mass[j];//то ставим большее вперёд
+                mass[j] = mass[j + 1];
+                mass[j + 1] = t;
+            }
+}
