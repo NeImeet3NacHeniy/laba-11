@@ -1,0 +1,29 @@
+#include <iostream>
+#include "sorts.h"
+using namespace std;
+
+// выбором: от меньшего к большему
+void pr_vibor_asc(int* mass, int n) {
+    for (int i = 0; i < n - 1; i++) {//заполняем места слева направо
+        int imin = i;//где сейчас самое маленькое число
+        for (int j = i + 1; j < n; j++)//просматриваем остаток
+            if (mass[j] < mass[imin])
+                imin = j;//нашли ещё меньше
+        int t = mass[i];//меняем его с числом на месте i
+        mass[i] = mass[imin];
+        mass[imin] = t;
+    }
+}
+
+// выбором: от большего к меньшему
+void pr_vibor_desc(int* mass, int n) {
+    for (int i = 0; i < n - 1; i++) {//на каждом шаге готово ещё одно место
+        int imax = i;//номер самого большого из оставшихся
+        for (int j = i + 1; j < n; j++)//проверяем все числа дальше
+            if (mass[j] > mass[imax])
+                imax = j;//запоминаем номер побольше
+        int t = mass[i];//переносим большое число вперёд
+        mass[i] = mass[imax];
+        mass[imax] = t;
+    }
+}
