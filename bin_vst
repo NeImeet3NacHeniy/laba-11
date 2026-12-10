@@ -1,0 +1,41 @@
+#include <iostream>
+#include "sorts.h"
+using namespace std;
+
+// бинарные вставки: от меньшего к большему
+void bin_vst_asc(int* mass, int n) {
+    for (int i = 1; i < n; i++) {//всё, что левее i, уже стоит по порядку
+        int x = mass[i];//это число надо пристроить
+        int left = 0;//ищем для него место между left и right
+        int right = i;
+        while (left < right) {
+            int mid = (left + right) / 2;//смотрим в середину
+            if (mass[mid] <= x)//там число не больше нашего
+                left = mid + 1;//значит идём в правую половину
+            else
+                right = mid;//иначе в левую
+        }
+        for (int j = i; j > left; j--)//раздвигаем числа
+            mass[j] = mass[j - 1];
+        mass[left] = x;//кладём число на свободное место
+    }
+}
+
+// бинарные вставки: от большего к меньшему
+void bin_vst_desc(int* mass, int n) {
+    for (int i = 1; i < n; i++) {//берём числа по одному, начиная со второго
+        int x = mass[i];//запоминаем текущее
+        int left = 0;//начало участка поиска
+        int right = i;//конец участка поиска
+        while (left < right) {
+            int mid = (left + right) / 2;//делим участок пополам
+            if (mass[mid] >= x)//в середине число не меньше нашего
+                left = mid + 1;//наше должно быть дальше
+            else
+                right = mid;//наше должно быть раньше
+        }
+        for (int j = i; j > left; j--)//сдвигаем всё на шаг вправо
+            mass[j] = mass[j - 1];
+        mass[left] = x;//ставим число
+    }
+}
